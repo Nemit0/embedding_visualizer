@@ -1,0 +1,19 @@
+﻿name: Bug report
+about: Report a problem or regression
+labels: bug
+
+title: "[Bug] <short description>"
+body:
+  - type: textarea
+    attributes:
+      label: Description
+      description: What happened and what did you expect?
+  - type: textarea
+    attributes:
+      label: Steps to Reproduce
+  - type: input
+    attributes:
+      label: URL / Page
+  - type: textarea
+    attributes:
+      label: Logs
