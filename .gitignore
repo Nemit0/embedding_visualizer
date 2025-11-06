@@ -1,0 +1,56 @@
+﻿# Dependencies
+node_modules/
+
+# Agent artifacts
+AGENTS.md
+CLAUDE.md
+.kiro
+.claude
+
+# Next.js build output
+.next/
+.turbo/
+out/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tooling
+.vercel/
+.idea/
+.vscode/
+
+# Temp
+.tmp/
+
+# Legacy subfolder (pre-move)
+web/
+
+# Ignore all PDFs, and txt
+*.pdf
+*.txt
+
+
+# Tooling (cache/linters)
+.eslintcache
+.cache/
+coverage/
+*.swp
+*.swo
+
+# Local helpers/temp
+_extract_pdf_text.py
+.tmp_modular.txt
+
