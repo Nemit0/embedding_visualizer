@@ -54,3 +54,5 @@ coverage/
 _extract_pdf_text.py
 .tmp_modular.txt
 
+*.tmp
+**/*.tmp

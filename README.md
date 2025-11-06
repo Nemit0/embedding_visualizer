@@ -421,3 +421,9 @@ For detailed evaluation of implementation coverage, see the initial project anal
 - [ ] Batch evaluation suite with test datasets
 ### 7. Multi-Hop (`/multihop`)
 Self-Ask with iterative retrieval over your chunked corpus. Configure chunking and max hops; view step breakdown and final answer.
+## Quick Start
+
+- arXiv import: Search by query (supports `all:`, `ti:`, `abs:`, `au:`, `cat:`), apply results to any RAG tab or send to Optimizer.
+- Optimizer: Generates Q&A, scores chunk sizes/overlaps, and can apply best settings to Advanced/Modular/KG/Multi‑Hop.
+- Chat everywhere: All RAG/KG tabs use a chat panel for Q&A; legacy forms removed.
+- Empty states: Graphs now hide frames when empty and show a hover hint to embed/index first.

@@ -1,0 +1,15 @@
+﻿name: Feature request
+about: Propose an enhancement
+labels: enhancement
+
+title: "[Feature] <short description>"
+body:
+  - type: textarea
+    attributes:
+      label: Summary
+  - type: textarea
+    attributes:
+      label: Use case
+  - type: textarea
+    attributes:
+      label: Proposal
