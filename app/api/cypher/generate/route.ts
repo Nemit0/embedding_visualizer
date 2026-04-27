@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { openAIErrorResponse } from "@/lib/openaiError";
 
 export async function POST(req: NextRequest) {
   try {
@@ -41,7 +42,7 @@ Respond JSON: {"cypher": string, "explanation": string}`,
     } catch {}
     return NextResponse.json({ cypher: parsed.cypher || "", explanation: parsed.explanation || "" });
   } catch (err: any) {
-    return NextResponse.json({ error: err?.message || "Cypher generation failed" }, { status: 500 });
+    return openAIErrorResponse(err, "Cypher generation failed");
   }
 }
 

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { openAIErrorResponse } from "@/lib/openaiError";
 
 export async function POST(req: NextRequest) {
   try {
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
     const text = completion.choices[0]?.message?.content || "";
     return NextResponse.json({ text, model });
   } catch (err: any) {
-    return NextResponse.json({ error: err?.message || "HyDE failed" }, { status: 500 });
+    return openAIErrorResponse(err, "HyDE failed");
   }
 }
 

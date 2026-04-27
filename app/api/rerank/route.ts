@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { openAIErrorResponse } from "@/lib/openaiError";
 
 /**
  * LLM-based re-ranking API
@@ -56,7 +57,7 @@ export async function POST(req: NextRequest) {
     results.sort((a, b) => b.score - a.score);
     return NextResponse.json({ reranked: results });
   } catch (err: any) {
-    return NextResponse.json({ error: err?.message || "Rerank failed" }, { status: 500 });
+    return openAIErrorResponse(err, "Rerank failed");
   }
 }
 

@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import OpenAI from "openai";
+import { openAIErrorPlainResponse } from "@/lib/openaiError";
 
 export const runtime = "nodejs";
 
@@ -55,6 +56,6 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (e: any) {
-    return new Response(e?.message || "Stream failed", { status: 500 });
+    return openAIErrorPlainResponse(e, "Stream failed");
   }
 }

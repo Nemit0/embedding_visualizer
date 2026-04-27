@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { openAIErrorResponse } from "@/lib/openaiError";
 
 export async function POST(req: NextRequest) {
   try {
@@ -30,9 +31,6 @@ export async function POST(req: NextRequest) {
     const vectors = resp.data.map((d) => d.embedding);
     return NextResponse.json({ embeddings: vectors, model });
   } catch (err: any) {
-    return NextResponse.json(
-      { error: err?.message || "Failed to create embeddings" },
-      { status: 500 }
-    );
+    return openAIErrorResponse(err, "Failed to create embeddings");
   }
 }

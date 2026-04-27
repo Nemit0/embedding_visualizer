@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { openAIErrorResponse } from "@/lib/openaiError";
 
 export async function POST(req: NextRequest) {
   try {
@@ -47,6 +48,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ qas });
   } catch (err: any) {
-    return NextResponse.json({ error: err?.message || "Failed to generate QAs" }, { status: 500 });
+    return openAIErrorResponse(err, "Failed to generate QAs");
   }
 }
