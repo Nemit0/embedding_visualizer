@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 import { buildCitedRAGPrompt } from "@/lib/prompts";
+import { openAIErrorResponse } from "@/lib/openaiError";
 
 export async function POST(req: NextRequest) {
   try {
@@ -58,9 +59,6 @@ export async function POST(req: NextRequest) {
     const answer = completion.choices[0]?.message?.content ?? "";
     return NextResponse.json({ answer, model });
   } catch (err: any) {
-    return NextResponse.json(
-      { error: err?.message || "Failed to get answer" },
-      { status: 500 }
-    );
+    return openAIErrorResponse(err, "Failed to get answer");
   }
 }

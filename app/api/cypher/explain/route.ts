@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { openAIErrorResponse } from "@/lib/openaiError";
 
 export async function POST(req: NextRequest) {
   try {
@@ -25,7 +26,7 @@ export async function POST(req: NextRequest) {
     const explanation = completion.choices[0]?.message?.content || "";
     return NextResponse.json({ explanation });
   } catch (err: any) {
-    return NextResponse.json({ error: err?.message || "Explain failed" }, { status: 500 });
+    return openAIErrorResponse(err, "Explain failed");
   }
 }
 

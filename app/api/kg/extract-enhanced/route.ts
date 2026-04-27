@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { openAIErrorResponse } from "@/lib/openaiError";
 
 /**
  * Enhanced KG extraction with:
@@ -143,9 +144,6 @@ Guidelines:
       },
     });
   } catch (err: any) {
-    return NextResponse.json(
-      { error: err?.message || "Enhanced KG extraction failed" },
-      { status: 500 }
-    );
+    return openAIErrorResponse(err, "Enhanced KG extraction failed");
   }
 }

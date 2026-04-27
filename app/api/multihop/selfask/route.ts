@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { openAIErrorResponse } from "@/lib/openaiError";
 
 function cosineSim(a: number[], b: number[]): number {
   let dot = 0, na = 0, nb = 0;
@@ -94,7 +95,7 @@ ${prev}` },
       steps.map((s) => s.answer).join(" ");
     return NextResponse.json({ steps, finalAnswer, totalRetrievals: steps.length });
   } catch (err: any) {
-    return NextResponse.json({ error: err?.message || "Self-Ask failed" }, { status: 500 });
+    return openAIErrorResponse(err, "Self-Ask failed");
   }
 }
 

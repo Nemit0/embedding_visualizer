@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { openAIErrorResponse } from "@/lib/openaiError";
 
 export async function POST(req: NextRequest) {
   try {
@@ -57,6 +58,6 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ triplesByText: results });
   } catch (err: any) {
-    return NextResponse.json({ error: err?.message || "KG extraction failed" }, { status: 500 });
+    return openAIErrorResponse(err, "KG extraction failed");
   }
 }
